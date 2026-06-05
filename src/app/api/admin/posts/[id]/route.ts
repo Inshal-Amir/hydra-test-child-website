@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server"
 import { withHydraAuth } from "@/lib/hydra-auth"
 import db from "@/lib/db"
-import { formatPost } from "../route"
+import { formatPost } from "@/lib/posts"
 
 type Context = { params: Promise<{ id: string }> }
 

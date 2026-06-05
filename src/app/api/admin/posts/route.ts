@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server"
 import { randomUUID } from "node:crypto"
 import { withHydraAuth } from "@/lib/hydra-auth"
 import db from "@/lib/db"
+import { formatPost } from "@/lib/posts"
 
 // POST /api/admin/posts — Create post
 export async function POST(request: NextRequest) {
@@ -90,26 +91,3 @@ export async function GET(request: NextRequest) {
     offset,
   })
 }
-
-// biome-ignore lint/suspicious/noExplicitAny: SQLite row shape is dynamic
-function formatPost(row: any) {
-  return {
-    id: row.id,
-    slug: row.slug,
-    title: row.title,
-    content: row.content,
-    excerpt: row.excerpt,
-    status: row.status,
-    authorName: row.author_name,
-    featuredImageUrl: row.featured_image_url,
-    publishedAt: row.published_at,
-    scheduledFor: row.scheduled_for,
-    tags: row.tags ? JSON.parse(row.tags) : [],
-    categories: row.categories ? JSON.parse(row.categories) : [],
-    seo: row.seo ? JSON.parse(row.seo) : null,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
-  }
-}
-
-export { formatPost }
