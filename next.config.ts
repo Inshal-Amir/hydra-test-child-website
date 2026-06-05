@@ -1,7 +1,12 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
+  // better-sqlite3 is a native module — keep it external so Next/webpack
+  // doesn't try to bundle the .node binding.
+  serverExternalPackages: ["better-sqlite3"],
+  experimental: {
+    serverActions: { allowedOrigins: ["*"] },
+  },
+}
 
-export default nextConfig;
+export default nextConfig
